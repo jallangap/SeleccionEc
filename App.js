@@ -71,6 +71,13 @@ export default function App() {
           <Text style={styles.cardHeader}>🎥 Soy sho</Text>
           <View style={styles.divider} />
           <Text style={styles.infoText}>Acá pondré mi video pero aún no sé como</Text>
+          
+          <Video 
+        source={require('./video/Yo.mp4')}
+        style={{ width: '100%', height: 200, borderRadius: 8 }}
+        controls
+        resizeMode="cover"
+      />
 
 
 
