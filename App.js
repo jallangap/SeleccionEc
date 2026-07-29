@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, Image, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { StyleSheet, Text, View, Image, Video, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
 
 export default function App() {
   // Estado para controlar la transición automática de pantallas
   const [mostrarSplash, setMostrarSplash] = useState(true);
+  const [activeTab, setActiveTab] = useState('home');
 
   // Temporizador para controlar la duración del Splash Screen (3 segundos)
   useEffect(() => {
@@ -16,8 +17,8 @@ export default function App() {
   // Función interactiva requerida para el botón del Home
   const handlePressBoton = () => {
     Alert.alert(
-      "¡Rumbo al Mundial!", 
-      "Apoyando con todo a la Selección Ecuatoriana de Fútbol. ¡Vamos La Tri!"
+      "¡Flipas tío!", 
+      "Os apoyamos mogollón con toda nuestra onda vital. ¡Vamos España! 🇪🇸💪",
     );
   };
 
@@ -26,61 +27,166 @@ export default function App() {
     return (
       <View style={styles.splashContainer}>
         <Image 
-          source={require('./assets/logo.png')} 
+          source={require('./assets/España.png')} 
           style={styles.splashLogo} 
         />
-        <Text style={styles.splashTitle}>Ecuador - La Tri</Text>
-        <ActivityIndicator size="large" color="#003DA5" />
+        <Text style={styles.splashTitle}>Dirigiendo al Home...</Text>
+        <ActivityIndicator size="large" color="#e4e6eb" />
       </View>
     );
   }
 
   // 2. COMPONENTE: HOME SCREEN (PANTALLA DE INICIO PRINCIPAL)
-  return (
-    <View style={styles.homeContainer}>
-      <Text style={styles.homeTitle}>SELECCIÓN ECUATORIANA DE FÚTBOL</Text>
-      
-      <Image 
-        source={require('./assets/logo.png')} 
-        style={styles.homeLogo} 
-      />
+  const tabs = [
+    { key: 'home', label: 'Home' },
+    { key: 'España', label: 'España' },
+    { key: 'Acerca de mi', label: 'Acerca de mi' },
+  ];
 
-      {/* Tarjeta de Datos Básicos */}
-      <View style={styles.infoCard}>
-        <Text style={styles.cardHeader}>📊 Datos Oficiales del Equipo</Text>
+  const renderTabContent = () => {
+    if (activeTab === 'España') {
+      return (
+        <View style={styles.infoCard}>
+        <Text style={styles.cardHeader}>&#x1f1ea;&#x1f1f8; España Campeón del Mundo 2026</Text>
         <View style={styles.divider} />
         
         <Text style={styles.infoText}>
-          <Text style={styles.boldText}>📌 Confederación: </Text>CONMEBOL
+          <Text style={styles.boldText}>&#9917; Detalles: </Text>España 1 - 0 Argentina (en la prórroga).
         </Text>
         
         <Text style={styles.infoText}>
-          <Text style={styles.boldText}>👔 Entrenador actual: </Text>Sebastián Beccacece
+          <Text style={styles.boldText}>&#127941; Gol de la Victoria: </Text>Ferran Torres anotó en el minuto 106 tras una asistencia de cabeza de Nico Williams, luego de un centro de Pedro Porro.
         </Text>
-        
+          
         <Text style={styles.infoText}>
-          <Text style={styles.boldText}>🏟️ Estadio: </Text>Estadio Rodrigo Paz Delgado (Quito)
+          <Text style={styles.boldText}>🏟️ Información extra: </Text> El argentino Enzo Fernández fue expulsado al final del tiempo reglamentario.
         </Text>
       </View>
+      );
+    }
+
+    if (activeTab === 'Acerca de mi') {
+      return (
+        <View style={styles.infoCard}>
+          <Text style={styles.cardHeader}>🎥 Soy sho</Text>
+          <View style={styles.divider} />
+          <Text style={styles.infoText}>Acá pondré mi video pero aún no sé como</Text>
+
+
+
+
+
+        </View>
+      );
+    }
+
+    return (
+      <View style={styles.infoCard}>
+        <Text style={styles.cardHeader}>&#x1f1e6;&#x1f1f7; Equipo Sub Camepon del mundo</Text>
+        <View style={styles.divider} />
+        
+<Text style={styles.infoText}>
+          <Text style={styles.boldText}>Fecha de la final: </Text>19 de julio de 2026.
+        </Text>
+
+        <Text style={styles.infoText}>
+          <Text style={styles.boldText}>&#9917; Equipo: </Text>Argentina
+        </Text>
+        
+        <Text style={styles.infoText}>
+          <Text style={styles.boldText}>&#127941; Marcador: </Text>&#x1f1ea;&#x1f1f8; 1 - 0 &#x1f1e6;&#x1f1f7;
+        </Text>
+        
+        <Text style={styles.infoText}>
+          <Text style={styles.boldText}>🏟️ Entrenador: </Text> Lionel Scaloni, quien defendió el esfuerzo de sus jugadores tras las críticas recibidas
+        </Text>
+      </View>
+    );
+  };
+
+  return (
+    <View style={styles.homeContainer}>
+      <Text style={styles.homeTitle}>CAMPEON DEL MUNDO 2026</Text>
+      
+      <Image 
+        source={require('./assets/España.png')} 
+        style={styles.homeLogo} 
+      />
+
+      <View style={styles.navBar}>
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <TouchableOpacity
+              key={tab.key}
+              style={[styles.navButton, isActive && styles.navButtonActive]}
+              onPress={() => setActiveTab(tab.key)}
+            >
+              <Text style={[styles.navButtonText, isActive && styles.navButtonTextActive]}>
+                {tab.label}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
+      {renderTabContent()}
 
       {/* Elemento Interactivo Requerido */}
       <TouchableOpacity style={styles.buttonInteract} onPress={handlePressBoton}>
-        <Text style={styles.buttonText}>📢 Alentar a la Selección</Text>
+        <Text style={styles.buttonText}>📢 Felicitar a la selección</Text>
       </TouchableOpacity>
     </View>
   );
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // ESTILOS VISUALES CONSISTENTES CON LOS COLORES DE LA TRI
 const styles = StyleSheet.create({
   splashContainer: {
     flex: 1,
-    backgroundColor: '#FFCC00', // Amarillo Oficial
+    backgroundColor: '#f82f07', // Amarillo Oficial
     alignItems: 'center',
     justifyContent: 'center',
   },
   splashLogo: {
-    width: 200,
+    width: 300,
     height: 200,
     resizeMode: 'contain',
     marginBottom: 15,
@@ -88,7 +194,7 @@ const styles = StyleSheet.create({
   splashTitle: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#003DA5', // Azul Oficial
+    color: '#dce1e8', // Azul Oficial
     marginBottom: 25,
   },
   homeContainer: {
@@ -99,14 +205,37 @@ const styles = StyleSheet.create({
     paddingVertical: 60,
     paddingHorizontal: 20,
   },
+  navBar: {
+    flexDirection: 'row',
+    width: '100%',
+    marginBottom: 12,
+    gap: 8,
+  },
+  navButton: {
+    flex: 1,
+    backgroundColor: '#e8eefc',
+    paddingVertical: 10,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  navButtonActive: {
+    backgroundColor: '#5e6e89',
+  },
+  navButtonText: {
+    color: '#a52f00',
+    fontWeight: 'bold',
+  },
+  navButtonTextActive: {
+    color: '#fff',
+  },
   homeTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#003DA5',
+    color: '#000103',
     textAlign: 'center',
   },
   homeLogo: {
-    width: 140,
+    width: 300,
     height: 140,
     resizeMode: 'contain',
   },
