@@ -136,13 +136,6 @@ export default function App() {
           );
         })}
       </View>
-
-      {renderTabContent()}
-
-      {/* Elemento Interactivo Requerido */}
-      <TouchableOpacity style={styles.buttonInteract} onPress={handlePressBoton}>
-        <Text style={styles.buttonText}>📢 Felicitar a la selección</Text>
-      </TouchableOpacity>
     </View>
   );
 
